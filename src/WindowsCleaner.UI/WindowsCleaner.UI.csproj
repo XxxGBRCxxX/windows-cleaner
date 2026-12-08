@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>WindowsCleaner.UI</RootNamespace>
+    <AssemblyName>WindowsCleaner</AssemblyName>
+    <!-- 自己的 Main：按参数分派（界面 / 后台 worker / 提权器），单文件发布时三合一。 -->
+    <StartupObject>WindowsCleaner.UI.Program</StartupObject>
+    <UseWPF>true</UseWPF>
+    <!-- 托盘用 System.Windows.Forms.NotifyIcon：比手写 Shell_NotifyIcon + ICO 解析稳，
+         WPF 与 WinForms 同时启用是官方支持的做法。 -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- exe 的图标（资源管理器里看到的那个） -->
+    <ApplicationIcon>..\..\assets\WindowsCleaner.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 两套图标作为资源嵌进程序集：窗口标题栏与托盘都从这里取，
+         落地成独立文件反而会被误删。 -->
+    <Resource Include="..\..\assets\WindowsCleaner.ico" Link="Assets\WindowsCleaner.ico" />
+    <Resource Include="..\..\assets\WindowsCleaner-Elevated.ico" Link="Assets\WindowsCleaner-Elevated.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 启用 WinForms 会把 System.Windows.Forms / System.Drawing 塞进隐式 using，
+         那样 UserControl / Application / Point 全部二义。这里显式去掉，需要的地方写别名。 -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WindowsCleaner.Core\WindowsCleaner.Core.csproj" />
+    <!-- UI 需要 Worker 侧的应答 DTO（扫描报告、关闭结果、卸载会话等）。
+         这些类型是「服务端契约」，只有一份，放在 Worker 里；UI 通过引用共享，
+         而不是复制一份同名字段（复制过一次就会漂移）。 -->
+    <ProjectReference Include="..\WindowsCleaner.Worker\WindowsCleaner.Worker.csproj" />
+    <!-- 提权器也一起编进来：单文件发布后由本 exe 用提权角色再拉起自己。 -->
+    <ProjectReference Include="..\WindowsCleaner.Elevator\WindowsCleaner.Elevator.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\..\assets\qq-group.png" Link="assets\qq-group.png" />
+  </ItemGroup>
+</Project>

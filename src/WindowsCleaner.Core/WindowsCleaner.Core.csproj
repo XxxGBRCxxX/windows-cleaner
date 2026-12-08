@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <RootNamespace>WindowsCleaner.Core</RootNamespace>
+    <AssemblyName>WindowsCleaner.Core</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WMI（进程命令行、WMI 事件订阅三元组）。纯托管封装，离线可用。 -->
+    <PackageReference Include="System.Management" Version="8.0.0" />
+    <!-- 读 .cat 里的签名者证书（SignedCms）。 -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

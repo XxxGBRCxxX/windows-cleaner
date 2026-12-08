@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <assemblyIdentity version="1.0.0.0" name="WindowsCleaner.UI.app" />
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
+    <security>
+      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+        <!--
+          默认管理员模式，但不把提权写死在清单里：用 asInvoker 启动，程序自己在启动时请求管理员权限
+          （见 App.OnStartup 的 TryAutoElevateAsync）。这样：
+            · 管理员账户：双击就弹 UAC，确认后界面与后台都是管理员（默认行为）；
+            · 标准用户账户：仍能正常打开，只是深度检查会少查一部分
+              （用 requireAdministrator 的话标准用户会直接打不开）；
+            · 命令行自检（selftest 子命令）不需要提权就能用。
+          真要硬性要求管理员，把下面这行换成 level="requireAdministrator"。
+          注意：XML 注释里不能出现两个连续的减号，改这段注释时别踩。
+        -->
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}" />
+    </application>
+  </compatibility>
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>
+      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">permonitorv2</dpiAwareness>
+      <longPathAware xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">true</longPathAware>
+    </windowsSettings>
+  </application>
+</assembly>

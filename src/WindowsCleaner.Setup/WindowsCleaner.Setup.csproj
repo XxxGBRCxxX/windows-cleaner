@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    安装程序（Setup）。
+    - 目标框架 net48：Windows 10 1903+ / 11 自带 .NET Framework 4.8，
+      所以这个 exe 在**任何**一台干净的 Windows 上都能双击运行，安装过程本身不需要任何运行时。
+    - 载荷是 build.ps1 打包好的 payload.zip（里面是 dist\WindowsCleaner.exe 启动器 +
+      使用说明）。安装 = 解压 + 快捷方式 + 卸载注册项；卸载 = 结束进程 + 删目录 + 清注册表。
+    - 命令行：
+        （无参数）        打开安装界面
+        /S /D=<目录>      静默安装（可配合 /NODESKTOP /NOSTARTMENU /NOAUTOSTART）
+        /uninstall        打开卸载确认界面
+        /S /uninstall     静默卸载
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationIcon>..\..\assets\WindowsCleaner.ico</ApplicationIcon>
+    <AssemblyName>WindowsCleanerSetup</AssemblyName>
+    <RootNamespace>WindowsCleaner.Setup</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>0.9.4</Version>
+    <FileVersion>0.9.4.0</FileVersion>
+    <AssemblyVersion>0.9.4.0</AssemblyVersion>
+    <!-- 覆盖 Directory.Build.props 的统一输出目录：安装程序是独立交付物，不跟三进程混在一个目录 -->
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <BaseOutputPath>bin\</BaseOutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Product>WindowsCleaner 安装程序</Product>
+    <Company>明途守护</Company>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- net48 的 BCL 拆分：ZipArchive 与 dynamic 都要显式引用，否则 SDK 风格工程默认不带 -->
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 载荷由 build.ps1 用 -p:PayloadFile=... 指定（先打启动器，再打安装程序） -->
+    <EmbeddedResource Include="$(PayloadFile)" LogicalName="payload.zip" Condition="'$(PayloadFile)' != '' And Exists('$(PayloadFile)')" />
+  </ItemGroup>
+
+</Project>

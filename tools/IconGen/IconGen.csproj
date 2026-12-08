@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    图标生成器。故意不进 WindowsCleaner.sln：
+    它是构建期的一次性工具（生成 assets\*.ico 后就提交产物），
+    参与主解决方案只会让门禁多编译一个不相关的 exe。
+    用法：dotnet run project=tools\IconGen\IconGen.csproj
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>WindowsCleaner.IconGen</RootNamespace>
+    <AssemblyName>WindowsCleaner.IconGen</AssemblyName>
+    <OutputPath>bin\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+</Project>

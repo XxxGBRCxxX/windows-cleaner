@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>WindowsCleaner.Elevator</RootNamespace>
+    <AssemblyName>WindowsCleanerElevator</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- 提权器用金盾：任务管理器里一眼能看出这是提权进程 -->
+    <ApplicationIcon>..\..\assets\WindowsCleaner-Elevated.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WindowsCleaner.Core\WindowsCleaner.Core.csproj" />
+  </ItemGroup>
+
+</Project>

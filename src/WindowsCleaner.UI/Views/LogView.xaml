@@ -1,0 +1,33 @@
+<UserControl x:Class="WindowsCleaner.UI.Views.LogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,0,0,10">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Style="{StaticResource H2}" Text="操作日志" />
+                    <TextBlock Style="{StaticResource Muted}"
+                               Text="扫描结果、用户确认、执行的动作、备份路径都在这里，一行一条。日志只写本机，不上传。" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="刷新" Click="OnRefreshClick" />
+                    <Button Content="打开日志目录" Click="OnOpenClick" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}">
+            <DockPanel>
+                <TextBlock x:Name="FileText" DockPanel.Dock="Top" Style="{StaticResource Muted}" Margin="0,0,0,6" />
+                <TextBox x:Name="LogBox" IsReadOnly="True" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                         HorizontalScrollBarVisibility="Auto" FontFamily="Consolas, Microsoft YaHei UI" FontSize="11.5"
+                         TextWrapping="NoWrap" Background="{DynamicResource ReadOnlyBg}" BorderThickness="0" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

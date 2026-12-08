@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    启动器（bootstrapper）。
+    - 目标框架 net48：Windows 10 1903+ / 11 自带 .NET Framework 4.8，
+      所以这个 exe 在**任何**一台干净的 Windows 上都能双击运行，不需要任何安装。
+    - 只做三件事：查 .NET 8 桌面运行时 → 没有就弹窗给官方下载链接 → 有就把内嵌的
+      WindowsCleaner 应用解包到 %LOCALAPPDATA%\WindowsCleaner\app\<hash>\ 再启动。
+    为什么不用自包含单文件：WPF 的自包含单文件必须先解包原生库到 %TEMP%，
+    %TEMP% 不可写时在进 Main 之前就失败（这就是 63 MB 版打不开的原因）。
+    启动器自己选解包位置（LocalAppData 一定可写），所以能稳定打开。
+    不引 WinForms：只用一个 MessageBox + ShellExecute，省体积也省依赖。
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWindowsForms>false</UseWindowsForms>
+    <ApplicationIcon>..\..\assets\WindowsCleaner.ico</ApplicationIcon>
+    <AssemblyName>WindowsCleaner</AssemblyName>
+    <RootNamespace>WindowsCleaner.Bootstrapper</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>0.9.4</Version>
+    <!-- 覆盖 Directory.Build.props 的统一输出目录：这里是 net48 启动器，同名 exe 不能和界面撞在一个目录 -->
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <BaseOutputPath>bin\</BaseOutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- net48 的引用程序集：机器上没装 VS 也能编译 -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 应用载荷由 build.ps1 用 -p:PayloadFile=... 指定（先发布应用，再打启动器） -->
+    <EmbeddedResource Include="$(PayloadFile)" LogicalName="payload.bin" Condition="'$(PayloadFile)' != '' And Exists('$(PayloadFile)')" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,90 @@
+<UserControl x:Class="WindowsCleaner.UI.Views.RevivalView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:WindowsCleaner.UI.Views">
+    <UserControl.Resources>
+        <views:RiskBrushConverter x:Key="RiskBrush" />
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Style="{StaticResource H2}" Text="复活链检查：还有什么会把它拉回来" />
+                <TextBlock Style="{StaticResource Muted}"
+                           Text="按任务书顺序逐项检查：计划任务 → 服务/驱动 → 启动项 → WMI 订阅 → 互拉进程。每一条都会写清「删除是否安全」和「不删会怎样」。" />
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Style="{StaticResource Muted}" Text="目标描述（写在报告里）" />
+                        <TextBox x:Name="TargetBox" Margin="0,2,0,8" />
+                        <TextBlock Style="{StaticResource Muted}" Text="路径（一行一个，目录也行）" />
+                        <TextBox x:Name="PathsBox" Height="56" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0,2,0,8"
+                                 FontFamily="Consolas, Microsoft YaHei UI" />
+                        <TextBlock Style="{StaticResource Muted}" Text="关键词 / 服务名 / 任务名（一行一个，可留空）" />
+                        <TextBox x:Name="KeywordBox" Height="48" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Margin="0,2,0,0"
+                                 FontFamily="Consolas, Microsoft YaHei UI" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Margin="12,0,0,0">
+                        <Button x:Name="BtnScan" Content="开始检查" Style="{StaticResource PrimaryButton}" Click="OnScanClick" />
+                        <Button Content="导出报告" Click="OnExportClick" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.2*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource CardBorder}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" x:Name="SummaryText" Style="{StaticResource Muted}" Margin="0,0,0,6" Text="还没有检查过。" />
+                    <ListView x:Name="FindingList" BorderThickness="0" SelectionChanged="OnFindingSelected">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="风险" Width="52">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Item.RiskText}" FontWeight="SemiBold"
+                                                       Foreground="{Binding Item.Risk, Converter={StaticResource RiskBrush}}" />
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Header="类别" Width="104" DisplayMemberBinding="{Binding Item.CategoryText}" />
+                                <GridViewColumn Header="名称" Width="250" DisplayMemberBinding="{Binding Item.DisplayName}" />
+                                <GridViewColumn Header="能安全删吗" Width="90" DisplayMemberBinding="{Binding SafeToDelete}" />
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource CardBorder}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource H2}" Text="逐条结论" />
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock x:Name="FindingTitle" FontWeight="SemiBold" />
+                            <TextBlock x:Name="FindingSafety" Style="{StaticResource Muted}" Margin="0,6,0,0" />
+                            <TextBlock x:Name="FindingIfNot" Style="{StaticResource Muted}" Margin="0,6,0,0" />
+                            <TextBlock x:Name="FindingReasons" Style="{StaticResource Muted}" Margin="0,6,0,0" />
+                            <TextBlock x:Name="RevivedText" Style="{StaticResource Muted}" Margin="0,10,0,0" Foreground="{DynamicResource DangerText}" />
+                            <TextBlock x:Name="ProbesText" Style="{StaticResource Muted}" Margin="0,10,0,0"
+                                       FontFamily="Consolas, Microsoft YaHei UI" FontSize="11.5" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

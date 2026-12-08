@@ -1,0 +1,116 @@
+<Window x:Class="WindowsCleaner.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WindowsCleaner" Height="780" Width="1200" MinHeight="600" MinWidth="980"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource Canvas}"
+        FontFamily="Microsoft YaHei UI, Segoe UI" UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- 顶栏：抓取弹窗是主按钮，扫描按钮放在旁边 -->
+        <Border Grid.Row="0" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="18,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Style="{StaticResource H1}" Text="WindowsCleaner" />
+                    <TextBlock x:Name="HeaderHint" Style="{StaticResource Muted}"
+                               Text="点「抓取弹窗」或按 Ctrl+Alt+P，然后用鼠标点那个弹窗——只读、不动手、不结束进程。" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnTheme" Click="OnThemeClick" Padding="11,7" Margin="0,0,8,0"
+                            ToolTip="在日间/夜间之间切换（设置页里可以改成跟随系统）">
+                        <TextBlock x:Name="BtnThemeText" Text="夜间" />
+                    </Button>                    <!-- 提权状态按钮：标准用户时是「以管理员身份重启」，已提权时变成「切回标准用户」 -->
+                    <Button x:Name="BtnElevate" Click="OnElevateClick" Padding="12,7"
+                            ToolTip="标准用户下有些检查查不全（隐藏任务、WMI 订阅、TaskCache）；提权后后台会一起提权。">
+                        <StackPanel Orientation="Horizontal">
+                            <Path x:Name="ShieldPath" Width="13" Height="15" Stretch="Uniform"
+                                  VerticalAlignment="Center" Margin="0,0,6,0"
+                                  Data="M8,1 L15,3.4 V8.4 C15,12 11.7,14.4 8,15.6 C4.3,14.4 1,12 1,8.4 V3.4 Z" />
+                            <TextBlock x:Name="BtnElevateText" Text="以管理员身份重启" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BtnCapture" Style="{StaticResource PrimaryButton}" Content="🎯 抓取弹窗（Ctrl+Alt+P）"
+                            Click="OnCaptureClick" Padding="18,9" />
+                    <Button x:Name="BtnQuickScan" Content="快速扫描" Click="OnQuickScanClick" />
+                    <Button x:Name="BtnDeepScan" Content="深度扫描" Click="OnDeepScanClick" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="196" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
+                <ListBox x:Name="Nav" BorderThickness="0" Background="Transparent" Padding="8,10"
+                         SelectionChanged="OnNavChanged" FontSize="13">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="12,10" />
+                            <Setter Property="Margin" Value="0,2" />
+                            <Setter Property="Cursor" Value="Hand" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="bd" CornerRadius="6" Padding="{TemplateBinding Padding}" Background="Transparent">
+                                            <ContentPresenter />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource HoverBg}" />
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource AccentSoft}" />
+                                                <Setter Property="Foreground" Value="{DynamicResource Accent}" />
+                                                <Setter Property="FontWeight" Value="SemiBold" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
+            </Border>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Border x:Name="BannerBar" Grid.Row="0" Background="{DynamicResource WarnBg}" BorderBrush="{DynamicResource WarnBorder}" BorderThickness="0,0,0,1"
+                        Padding="14,10" Visibility="Collapsed">
+                    <TextBlock x:Name="BannerText" Text="" Foreground="{DynamicResource WarnText}" />
+                </Border>
+                <ContentControl x:Name="ContentHost" Grid.Row="1" Margin="16" />
+            </Grid>
+        </Grid>
+
+        <Border Grid.Row="2" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="16,7">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <Border x:Name="ElevPill" CornerRadius="9" Padding="7,1" Margin="0,0,10,0"
+                            Background="#EEF2F8" VerticalAlignment="Center">
+                        <TextBlock x:Name="ElevPillText" Text="标准用户" FontSize="11.5" Foreground="{DynamicResource InkSoft}" />
+                    </Border>
+                    <TextBlock x:Name="StatusText" Style="{StaticResource Muted}" Text="正在连接后台…" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock x:Name="StatusRight" Grid.Column="1" Style="{StaticResource Muted}" Text="" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

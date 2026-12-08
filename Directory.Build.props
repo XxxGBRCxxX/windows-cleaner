@@ -1,0 +1,30 @@
+<Project>
+  <!-- 全局编译约定：三进程 + 共享库共用。任何一项改动都要全量重编。 -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <SelfContained>false</SelfContained>
+    <!-- 三个 exe 必须落在同一个目录里：Worker 要按相对路径拉起 WindowsCleanerElevator.exe，
+         UI 要拉起 WindowsCleanerWorker.exe。固定 OutputPath（而不是 BaseOutputPath）能避开
+         Platform 带来的 x64 子目录，保证路径可预测。 -->
+    <OutputPath>$(MSBuildThisFileDirectory)bin\$(Configuration)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Company>明途守护</Company>
+    <Product>WindowsCleaner</Product>
+    <Version>0.9.4</Version>
+    <FileVersion>0.9.4.0</FileVersion>
+    <AssemblyVersion>0.9.4.0</AssemblyVersion>
+    <NoWarn>$(NoWarn);CS1591;CA1416;SYSLIB0014</NoWarn>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+</Project>

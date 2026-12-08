@@ -1,0 +1,80 @@
+<UserControl x:Class="WindowsCleaner.UI.Views.ResetView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,0,0,10">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Style="{StaticResource H2}" Text="受控系统重置" />
+                    <TextBlock Style="{StaticResource Muted}"
+                               Text="这是最后手段，不是第一选择。三个条件同时满足才解锁：检测到驱动级残留、常规清理后重启仍复发、完整看过复活链报告。" />
+                </StackPanel>
+                <Button DockPanel.Dock="Right" Content="重新判定" Click="OnRefreshClick" VerticalAlignment="Center" />
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock x:Name="GateTitle" Style="{StaticResource H2}" Text="正在判定…" />
+                        <TextBlock x:Name="GateText" Style="{StaticResource Muted}" />
+                        <ItemsControl x:Name="BlockerList" Margin="0,8,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="0,0,0,6" Padding="10" CornerRadius="6" Background="{DynamicResource DangerBg}"
+                                            BorderBrush="{DynamicResource DangerBorder}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="{DynamicResource DangerText}" />
+                                            <TextBlock Text="{Binding HowTo}" Style="{StaticResource Muted}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource H2}" Text="第一步：备份清单（工具不替你复制文件）" />
+                        <TextBlock Style="{StaticResource Muted}"
+                                   Text="清单会列出每一项要你自己备份的位置、大致大小，以及重置会丢失哪些类别。生成后请逐项备份。" />
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <Button x:Name="BtnChecklist" Content="生成备份清单" Click="OnChecklistClick" />
+                            <Button x:Name="BtnOpenChecklist" Content="打开清单文件夹" Click="OnOpenChecklistClick" IsEnabled="False" />
+                        </StackPanel>
+                        <TextBlock x:Name="ChecklistText" Style="{StaticResource Muted}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource H2}" Text="第二步：进入重置入口" />
+                        <TextBlock Style="{StaticResource Muted}"
+                                   Text="本工具**不执行**格式化或镜像写入，只把你送到 Windows 自己的重置/恢复界面。下载与执行由系统完成。" />
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,8,0,0" Text="重置会丢失：所有已安装应用、AppData 与 ProgramData 里的应用数据、第三方驱动、浏览器配置与密码（未导出的话）。" />
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <Button x:Name="BtnOpenRecovery" Content="打开系统重置界面" Click="OnOpenRecoveryClick" />
+                            <Button x:Name="BtnWinRE" Content="重启进入恢复环境" Style="{StaticResource DangerButton}"
+                                    Click="OnWinReClick" IsEnabled="False" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource Muted}" Margin="0,10,0,0"
+                                   Text="要启用「重启进入恢复环境」，请先在上面生成备份清单，然后在下面逐字输入确认短语。" />
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <TextBlock Text="确认短语：" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <TextBox x:Name="PhraseBox" Width="160" TextChanged="OnPhraseChanged" />
+                            <TextBlock Text="（请输入：我已备份）" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                        </StackPanel>
+                        <TextBlock x:Name="StatusLine" Style="{StaticResource Muted}" Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
