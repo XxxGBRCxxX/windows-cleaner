@@ -106,16 +106,16 @@ WindowsCleaner 是给不懂电脑的人做的 Windows 弹窗溯源与清理工�
 本仓库自带可运行成品：
 
 ```
-https://github.com/XxxGBRCxxX/windows-cleaner/raw/main/dist/WindowsCleaner-0.9.9-win64.zip
+https://github.com/XxxGBRCxxX/windows-cleaner/raw/main/dist/WindowsCleaner-0.9.9-win64.exe
 ```
 
-[点此直接下载](https://github.com/XxxGBRCxxX/windows-cleaner/raw/main/dist/WindowsCleaner-0.9.9-win64.zip)（653,723 字节 / 0.62 MB）—— 也可以到仓库 dist/ 目录自己取。
+[点此直接下载](https://github.com/XxxGBRCxxX/windows-cleaner/raw/main/dist/WindowsCleaner-0.9.9-win64.exe)（66,377,252 字节 / 63.30 MB）—— 也可以到仓库 dist/ 目录自己取。
 
 ```
-SHA256  0085459e95135a2cfdb155986911090971bbf1de203da2698ac9f408a8c1610c
+SHA256  b9b09e4719dac4aabc85d20609070f1d7b3fc0d757035ca987c950040a58a43b
 ```
 
-解压后直接跑 WindowsCleaner.exe（单文件版在 交付产物 里另有 .exe，包内是同版 win64 构建）。
+单文件绿色版，双击就跑，不需要安装；首次运行会请求管理员权限（清理系统盘需要）。
 
 ## 快速开始
 
