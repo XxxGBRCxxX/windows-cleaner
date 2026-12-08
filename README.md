@@ -134,6 +134,8 @@ dotnet build WindowsCleaner.sln -c Release
 
 ## 参考项目
 
+本项目为原创实现：清理规则、别名表与服务溯源逻辑由作者按 Windows 官方文档与实机验证逐条整理，未直接引用第三方开源项目。参考的系统资料（.NET 下载、清理技术文档）列在下方「引用的资源与接口」。
+
 本项目在设计与实现过程中参考了以下开源项目与技术资料：
 
 - [.NET 8 官方下载页](https://dotnet.microsoft.com/zh-cn/download/dotnet/8.0)
