@@ -81,19 +81,23 @@ WindowsCleaner 是给不懂电脑的人做的 Windows 弹窗溯源与清理工�
 ## 截图
 
 <details>
-<summary>展开全部 7 张</summary>
+<summary>展开全部 9 张</summary>
 
-![截图 2](docs/screenshots/02.png)
+![截图 2](docs/screenshots/02.jpg)
 
-![截图 3](docs/screenshots/03.png)
+![截图 3](docs/screenshots/03.jpg)
 
-![截图 4](docs/screenshots/04.png)
+![截图 4](docs/screenshots/04.jpg)
 
-![截图 5](docs/screenshots/05.png)
+![截图 5](docs/screenshots/05.jpg)
 
-![截图 6](docs/screenshots/06.png)
+![截图 6](docs/screenshots/06.jpg)
 
-![截图 7](docs/screenshots/07.png)
+![截图 7](docs/screenshots/07.jpg)
+
+![截图 8](docs/screenshots/08.jpg)
+
+![截图 9](docs/screenshots/09.jpg)
 
 </details>
 
