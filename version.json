@@ -1,0 +1,9 @@
+{
+  "name": "windows-cleaner",
+  "version": "0.9.9",
+  "label": "v0.9.9",
+  "dist": {
+    "file": "dist/WindowsCleaner-0.9.9-win64.exe",
+    "bytes": 66377252
+  }
+}
